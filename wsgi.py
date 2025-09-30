@@ -86,6 +86,17 @@ def time_in(staff_username, shift_id):
     if not shift:
         print(f"Shift with ID '{shift_id}' not found.")
         return
+
+    active_attendance = Attendance.query.filter_by(
+        staff_id=staff.id,
+        clock_out_time=None
+    ).first()
+
+    if active_attendance:
+        print(f"Staff '{staff_username}' is already clocked in for shift ID '{active_attendance.shift_id}'. Please clock out before clocking in for another shift.")
+        return
+
+
     attendance = staff.clock_in(shift, datetime.now())
     db.session.add(attendance)
     db.session.commit()
