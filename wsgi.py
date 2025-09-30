@@ -97,7 +97,7 @@ def time_in(staff_username, shift_id):
         return
 
 
-    attendance = staff.clock_in(shift, datetime.now())
+    attendance = staff.time_in(shift, datetime.now())
     db.session.add(attendance)
     db.session.commit()
     print(f"Staff {staff_username} clocked in for shift {shift_id} at {attendance.clock_in_time}.")

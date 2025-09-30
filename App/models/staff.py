@@ -19,13 +19,16 @@ class Staff(User):
     def assign_shift(self, shift):
         self.shifts.append(shift)
 
-    def clock_in(self, shift, time: datetime):
+    def time_in(self, shift, time: datetime):
         from .attendance import Attendance
         return Attendance(self, shift, clock_in_time=time)
 
-    def clock_out(self, attendance, time: datetime):
+    def time_out(self, attendance, time: datetime):
         attendance.record_clock_out(time)
         return attendance
+
+    def view_roster(self):
+        return self.shifts
 
     def __repr__(self):
         return f"Staff(id={self.id}, role={self.role})"
