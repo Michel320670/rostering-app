@@ -1,3 +1,77 @@
+```bash
+create_shift: 
+```
+Creates a new shift.
+```bash
+    flask create_shift <shift_id> <date> <start_time> <end_time>
+```
+Example:
+```bash
+    flask create_shift 5 2024-10-05 08:00 16:00
+```
+
+
+```bash
+schedule_shift: 
+```
+Assigns a shift to a staff member.
+```bash
+    flask schedule_shift <staff_username> <shift_id>
+```
+Example:
+```bash
+    flask schedule_shift john 2
+```
+
+
+```bash
+view_roster: 
+```
+Displays all shifts and their assigned staff members.
+```bash
+    flask view_roster
+```
+
+
+```bash
+time_in: 
+```
+Records the clock-in time for a staff member for a specific shift.
+```bash
+    flask time_in <staff_username> <shift_id>
+```
+Example:
+```bash
+    flask time_in john 2
+```
+
+
+```bash
+time_out: 
+```
+Records the clock-out time for a staff member for a specific shift.
+```bash
+    flask time_out <staff_username> <shift_id>
+```
+Example:
+```bash
+    flask time_out john 2
+```
+
+```bash
+view_report: 
+```
+Generates and displays an attendance report for a specific week.
+```bash
+    flask view_report <week>
+```
+Example:
+```bash
+    flask view_report 2
+```
+
+
+
 ![Tests](https://github.com/uwidcit/flaskmvc/actions/workflows/dev.yml/badge.svg)
 
 # Flask MVC Template
